@@ -88,7 +88,8 @@ def test_prepare_applies_question_aware_lexical_selection_when_optimizing(
     src.write_text(
         (
             "# Billing Renewal\n\n"
-            "Invoices renewal credits and payment collection notes for finance operations.\n\n"
+            "Invoices renewal credits and payment collection notes for finance operations. "
+            "Reconcile open balances with the ledger before each month-end close.\n\n"
             "# OAuth Token Rotation\n\n"
             "Rotate OAuth tokens for service accounts every quarter. "
             "Store token rotation evidence in the runbook.\n\n"
@@ -96,7 +97,8 @@ def test_prepare_applies_question_aware_lexical_selection_when_optimizing(
             "Rotate OAuth tokens for service accounts every quarter. "
             "Store token rotation evidence in the runbook.\n\n"
             "# Billing Archive\n\n"
-            "Invoices renewal credits and payment collection notes for finance operations.\n"
+            "Invoices renewal credits and payment collection notes for finance operations. "
+            "Reconcile open balances with the ledger before each month-end close.\n"
         ),
         encoding="utf-8",
     )

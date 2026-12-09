@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from typer.testing import CliRunner
@@ -9,6 +10,15 @@ from typer.testing import CliRunner
 from lcc.cli import app
 
 runner = CliRunner()
+
+# Rich colours and boxes --help when the environment forces a terminal (GitHub
+# Actions does), wrapping phrases across "│ ... │" panel lines.
+_ANSI = re.compile(r"\x1b\[[0-9;]*m")
+_BOX = re.compile(r"[│╭╮╰╯─]")
+
+
+def _help_words(output: str) -> str:
+    return " ".join(_BOX.sub(" ", _ANSI.sub("", output)).split())
 
 
 def test_version():
@@ -79,9 +89,9 @@ def test_cli_help_states_phase_1_7_boundaries():
     assert inspect.exit_code == 0
     assert bench.exit_code == 0
 
-    prepare_words = " ".join(prepare.stdout.split())
-    inspect_words = " ".join(inspect.stdout.split())
-    bench_words = " ".join(bench.stdout.split())
+    prepare_words = _help_words(prepare.stdout)
+    inspect_words = _help_words(inspect.stdout)
+    bench_words = _help_words(bench.stdout)
 
     assert "question-aware lexical selection" in prepare_words
     assert "does not summarize, rewrite, or paraphrase source content" in prepare_words
